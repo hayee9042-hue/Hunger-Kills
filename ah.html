@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Hunger Kills</title>
+
+  <!-- Bootstrap -->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      background:#f5f5f5;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    /* Navbar */
+
+    .navbar{
+      background:#ff6f61;
+    }
+
+    .navbar-brand,
+    .nav-link,
+    .dropdown-item{
+      color:white !important;
+      font-weight:bold;
+    }
+
+    .dropdown-menu{
+      border:none;
+    }
+
+    /* Hero Section */
+
+    .hero{
+
+      height:100vh;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      text-align:center;
+
+      color:white;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+      url('images/pngtree-mocha-background-abstract-image_13932472.jpg');
+
+      background-size:cover;
+      background-position:center;
+
+    }
+
+    .hero h1{
+      font-size:70px;
+      font-weight:bold;
+    }
+
+    .hero p{
+      font-size:24px;
+    }
+
+    /* Titles */
+
+    .section-title{
+
+      text-align:center;
+
+      margin:60px 0 40px;
+
+      color:#ff6f61;
+
+      font-weight:bold;
+
+    }
+
+    /* Flip Cards */
+
+    .flip-card{
+
+      background:transparent;
+
+      width:100%;
+      height:380px;
+
+      perspective:1000px;
+
+      margin-bottom:30px;
+
+    }
+
+    .flip-card-inner{
+
+      position:relative;
+
+      width:100%;
+      height:100%;
+
+      transition:transform 0.8s;
+
+      transform-style:preserve-3d;
+
+    }
+
+    .flip-card:hover .flip-card-inner{
+      transform:rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back{
+
+      position:absolute;
+
+      width:100%;
+      height:100%;
+
+      border-radius:20px;
+
+      overflow:hidden;
+
+      backface-visibility:hidden;
+
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+
+    }
+
+    /* Front Side */
+
+    .flip-card-front{
+      background:white;
+    }
+
+    .flip-card-front img{
+
+      width:100%;
+      height:230px;
+
+      object-fit:cover;
+
+    }
+
+    .card-content{
+      padding:15px;
+      text-align:center;
+    }
+
+    .card-content h3{
+      color:#ff6f61;
+      margin-bottom:10px;
+    }
+
+    /* Back Side */
+
+    .flip-card-back{
+
+      background:#ff6f61;
+      color:white;
+
+      transform:rotateY(180deg);
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+
+      padding:20px;
+
+      text-align:center;
+
+    }
+
+    .flip-card-back h2{
+      margin-bottom:15px;
+    }
+
+    .flip-card-back p{
+      margin-bottom:20px;
+    }
+
+    .flip-card-back button{
+
+      border:none;
+
+      background:white;
+      color:#ff6f61;
+
+      padding:12px 30px;
+
+      border-radius:50px;
+
+      font-weight:bold;
+
+      transition:0.3s;
+
+    }
+
+    .flip-card-back button:hover{
+      transform:scale(1.1);
+    }
+
+    /* Order Button */
+
+    .order-btn{
+
+      position:fixed;
+
+      bottom:25px;
+      left:50%;
+
+      transform:translateX(-50%);
+
+      background:#ff6f61;
+      color:white;
+
+      border:none;
+
+      padding:15px 40px;
+
+      border-radius:50px;
+
+      font-size:20px;
+      font-weight:bold;
+
+      box-shadow:0 5px 20px rgba(0,0,0,0.3);
+
+      z-index:999;
+
+    }
+
+    /* Cart */
+
+    #cartBox{
+
+      position:fixed;
+
+      top:0;
+      right:-400px;
+
+      width:350px;
+      height:100vh;
+
+      background:white;
+
+      z-index:9999;
+
+      padding:20px;
+
+      overflow-y:auto;
+
+      transition:0.5s;
+
+      box-shadow:-5px 0 20px rgba(0,0,0,0.3);
+
+    }
+
+    #cartBox.active{
+      right:0;
+    }
+
+    #cartItems li{
+
+      list-style:none;
+
+      background:#f4f4f4;
+
+      margin-bottom:15px;
+
+      padding:15px;
+
+      border-radius:15px;
+
+    }
+
+    .remove-btn{
+
+      border:none;
+
+      background:red;
+      color:white;
+
+      padding:6px 15px;
+
+      border-radius:20px;
+
+      margin-top:10px;
+
+    }
+
+    /* Footer */
+
+    footer{
+
+      background:#111;
+      color:white;
+
+      text-align:center;
+
+      padding:40px 0;
+
+      margin-top:60px;
+
+    }
+
+    footer a{
+      color:#ff6f61;
+      margin:0 10px;
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:45px;
+      }
+
+      .hero p{
+        font-size:18px;
+      }
+
+      #cartBox{
+        width:100%;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg">
+
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="#">
+      Hunger Kills
+    </a>
+
+    <button class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div class="collapse navbar-collapse"
+      id="navbarNav">
+
+      <ul class="navbar-nav ms-auto">
+
+        <!-- Menu Dropdown -->
+
+        <li class="nav-item dropdown">
+
+          <a class="nav-link dropdown-toggle"
+             href="#"
+             role="button"
+             data-bs-toggle="dropdown">
+
+             Menu
+
+          </a>
+
+          <ul class="dropdown-menu">
+
+            <li>
+              <a class="dropdown-item" href="#pizza">
+                Pizza
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="#burger">
+                Burger
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="#sandwich">
+                Sandwich
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="#pasta">
+                Pasta
+              </a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        <!-- Home -->
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            Home
+          </a>
+        </li>
+
+        <!-- Contact -->
+
+        <li class="nav-item">
+          <a class="nav-link" href="#footer">
+            Contact Us
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="hero">
+
+  <div>
+
+    <h1>Welcome</h1>
+
+    <p>
+      Hungry? Delicious food awaits you.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- Pizza -->
+
+<h1 class="section-title" id="pizza">
+  Pizza
+</h1>
+
+<div class="container">
+
+  <div class="row">
+
+    <!-- Pizza 1 -->
+
+    <div class="col-md-4">
+
+      <div class="flip-card">
+
+        <div class="flip-card-inner">
+
+          <div class="flip-card-front">
+
+            <img src="images/p1.jpg">
+
+            <div class="card-content">
+
+              <h3>Cheesy Pizza</h3>
+
+              <p>
+                Loaded with extra cheese and toppings.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="flip-card-back">
+
+            <h2>Rs 1200</h2>
+
+            <p>
+              Crispy crust with delicious flavor.
+            </p>
+
+            <button onclick="addToCart('Cheesy Pizza',1200)">
+              Select
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Pizza 2 -->
+
+    <div class="col-md-4">
+
+      <div class="flip-card">
+
+        <div class="flip-card-inner">
+
+          <div class="flip-card-front">
+
+            <img src="images/p2.jpeg">
+
+            <div class="card-content">
+
+              <h3>Veggie Pizza</h3>
+
+              <p>
+                Healthy and fresh vegetable pizza.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="flip-card-back">
+
+            <h2>Rs 1000</h2>
+
+            <p>
+              Fresh veggies with tasty cheese.
+            </p>
+
+            <button onclick="addToCart('Veggie Pizza',1000)">
+              Select
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Pizza 3 -->
+
+    <div class="col-md-4">
+
+      <div class="flip-card">
+
+        <div class="flip-card-inner">
+
+          <div class="flip-card-front">
+
+            <img src="images/p3.jpeg">
+
+            <div class="card-content">
+
+              <h3>Pepperoni Pizza</h3>
+
+              <p>
+                Loaded with spicy pepperoni slices.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="flip-card-back">
+
+            <h2>Rs 1500</h2>
+
+            <p>
+              Best spicy pizza for pizza lovers.
+            </p>
+
+            <button onclick="addToCart('Pepperoni Pizza',1500)">
+              Select
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Burger -->
+
+<h1 class="section-title" id="burger">
+  Burger
+</h1>
+
+<div class="container">
+
+  <div class="row">
+
+    <!-- Burger 1 -->
+
+    <div class="col-md-4">
+
+      <div class="flip-card">
+
+        <div class="flip-card-inner">
+
+          <div class="flip-card-front">
+
+            <img src="images/b1.webp">
+
+            <div class="card-content">
+
+              <h3>Big Burger</h3>
+
+              <p>
+                Big juicy burger with crispy fries.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="flip-card-back">
+
+            <h2>Rs 800</h2>
+
+            <p>
+              Soft bun with juicy beef patty.
+            </p>
+
+            <button onclick="addToCart('Big Burger',800)">
+              Select
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Burger 2 -->
+
+    <div class="col-md-4">
+
+      <div class="flip-card">
+
+        <div class="flip-card-inner">
+
+          <div class="flip-card-front">
+
+            <img src="images/b2.jpeg">
+
+            <div class="card-content">
+
+              <h3>Beef Burger</h3>
+
+              <p>
+                Delicious beef burger with cheese.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="flip-card-back">
+
+            <h2>Rs 900</h2>
+
+            <p>
+              Perfect taste with special sauce.
+            </p>
+
+            <button onclick="addToCart('Beef Burger',900)">
+              Select
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Burger 3 -->
+
+    <div class="col-md-4">
+
+      <div class="flip-card">
+
+        <div class="flip-card-inner">
+
+          <div class="flip-card-front">
+
+            <img src="images/b3.jpeg">
+
+            <div class="card-content">
+
+              <h3>Special Burger</h3>
+
+              <p>
+                Double patty burger with toppings.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="flip-card-back">
+
+            <h2>Rs 1100</h2>
+
+            <p>
+              Full spicy and crispy flavor.
+            </p>
+
+            <button onclick="addToCart('Special Burger',1100)">
+              Select
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Sandwich -->
+
+<h1 class="section-title" id="sandwich">
+  Sandwich
+</h1>
+
+<div class="container">
+
+  <div class="row">
+
+    <!-- Sandwich 1 -->
+
+    <div class="col-md-4">
+
+      <div class="flip-card">
+
+        <div class="flip-card-inner">
+
+          <div class="flip-card-front">
+
+            <img src="images/s1.jpeg">
+
+            <div class="card-content">
+
+              <h3>Classic Sandwich</h3>
+
+              <p>
+                Healthy sandwich with fresh veggies.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="flip-card-back">
+
+            <h2>Rs 700</h2>
+
+            <p>
+              Soft bread with fresh ingredients.
+            </p>
+
+            <button onclick="addToCart('Classic Sandwich',700)">
+              Select
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Sandwich 2 -->
+
+    <div class="col-md-4">
+
+      <div class="flip-card">
+
+        <div class="flip-card-inner">
+
+          <div class="flip-card-front">
+
+            <img src="images/s2.jpeg">
+
+            <div class="card-content">
+
+              <h3>Club Sandwich</h3>
+
+              <p>
+                Club sandwich with delicious filling.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="flip-card-back">
+
+            <h2>Rs 850</h2>
+
+            <p>
+              Crispy bread with special sauce.
+            </p>
+
+            <button onclick="addToCart('Club Sandwich',850)">
+              Select
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Sandwich 3 -->
+
+    <div class="col-md-4">
+
+      <div class="flip-card">
+
+        <div class="flip-card-inner">
+
+          <div class="flip-card-front">
+
+            <img src="images/s3.jpeg">
+
+            <div class="card-content">
+
+              <h3>Grilled Sandwich</h3>
+
+              <p>
+                Hot grilled sandwich with cheese.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="flip-card-back">
+
+            <h2>Rs 950</h2>
+
+            <p>
+              Perfect grilled flavor and texture.
+            </p>
+
+            <button onclick="addToCart('Grilled Sandwich',950)">
+              Select
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Pasta -->
+
+<h1 class="section-title" id="pasta">
+  Pasta
+</h1>
+
+<div class="container">
+
+  <div class="row">
+
+    <!-- Pasta 1 -->
+
+    <div class="col-md-4">
+
+      <div class="flip-card">
+
+        <div class="flip-card-inner">
+
+          <div class="flip-card-front">
+
+            <img src="images/pa1.jpeg">
+
+            <div class="card-content">
+
+              <h3>Cheese Pasta</h3>
+
+              <p>
+                Creamy cheese pasta with herbs.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="flip-card-back">
+
+            <h2>Rs 1300</h2>
+
+            <p>
+              Creamy texture and rich flavor.
+            </p>
+
+            <button onclick="addToCart('Cheese Pasta',1300)">
+              Select
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Pasta 2 -->
+
+    <div class="col-md-4">
+
+      <div class="flip-card">
+
+        <div class="flip-card-inner">
+
+          <div class="flip-card-front">
+
+            <img src="images/pa2.jpeg">
+
+            <div class="card-content">
+
+              <h3>Veg Pasta</h3>
+
+              <p>
+                Healthy vegetable pasta with sauce.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="flip-card-back">
+
+            <h2>Rs 1100</h2>
+
+            <p>
+              Loaded with fresh vegetables.
+            </p>
+
+            <button onclick="addToCart('Veg Pasta',1100)">
+              Select
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Pasta 3 -->
+
+    <div class="col-md-4">
+
+      <div class="flip-card">
+
+        <div class="flip-card-inner">
+
+          <div class="flip-card-front">
+
+            <img src="images/pa3.jpeg">
+
+            <div class="card-content">
+
+              <h3>Chicken Pasta</h3>
+
+              <p>
+                Chicken pasta with creamy sauce.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="flip-card-back">
+
+            <h2>Rs 1500</h2>
+
+            <p>
+              Full chicken flavor and creamy taste.
+            </p>
+
+            <button onclick="addToCart('Chicken Pasta',1500)">
+              Select
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Cart -->
+
+<div id="cartBox">
+
+  <h2>Your Cart</h2>
+
+  <ul id="cartItems"></ul>
+
+  <h4 id="totalPrice">
+    Total : Rs 0
+  </h4>
+
+  <button class="btn btn-dark w-100 mt-3"
+    onclick="closeCart()">
+
+    Close
+
+  </button>
+
+</div>
+
+<!-- Order Button -->
+
+<button class="order-btn"
+  onclick="showCart()">
+
+  Order Now
+
+</button>
+
+<!-- Footer -->
+
+<footer id="footer">
+
+  <h3>Hunger Kills</h3>
+
+  <p>
+    Delicious food made with love.
+  </p>
+
+  <div>
+
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+
+  </div>
+
+</footer>
+
+<!-- JavaScript -->
+
+<script>
+
+  let cart =
+  JSON.parse(localStorage.getItem("cart"))
+  || [];
+
+  displayCart();
+
+  function addToCart(name,price){
+
+    cart.push({
+
+      productName:name,
+      productPrice:price
+
+    });
+
+    localStorage.setItem(
+      "cart",
+      JSON.stringify(cart)
+    );
+
+    alert(name + " Added To Cart");
+
+    displayCart();
+
+  }
+
+  function displayCart(){
+
+    let cartItems =
+    document.getElementById("cartItems");
+
+    let totalPrice =
+    document.getElementById("totalPrice");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach(function(item,index){
+
+      total += item.productPrice;
+
+      cartItems.innerHTML += `
+
+      <li>
+
+        <strong>
+          ${item.productName}
+        </strong>
+
+        <br>
+
+        Rs ${item.productPrice}
+
+        <br>
+
+        <button
+        class="remove-btn"
+        onclick="removeItem(${index})">
+
+        Remove
+
+        </button>
+
+      </li>
+
+      `;
+
+    });
+
+    totalPrice.innerHTML =
+    "Total : Rs " + total;
+
+  }
+
+  function removeItem(index){
+
+    cart.splice(index,1);
+
+    localStorage.setItem(
+      "cart",
+      JSON.stringify(cart)
+    );
+
+    displayCart();
+
+  }
+
+  function showCart(){
+
+    document
+    .getElementById("cartBox")
+    .classList.add("active");
+
+  }
+
+  function closeCart(){
+
+    document
+    .getElementById("cartBox")
+    .classList.remove("active");
+
+  }
+
+</script>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
